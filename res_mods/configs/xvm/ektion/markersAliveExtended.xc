@@ -123,7 +123,7 @@
 		"rating": {
 			"name": "Rating",
 			"enabled": true,
-			"x": 0,
+			"x": -30,
 			"y": -51,
 			"alpha": 100,
 			"align": "center",
@@ -249,7 +249,7 @@
 			// Axis field coordinates.
 			// Положение поля по осям.
 			"x": 6,
-			"y": -65,
+			"y": -85,
 			// Opacity (dynamic transparency allowed, see macros.txt).
 			// Прозрачность (допускается использование динамической прозрачности, см. macros_ru.txt).
 			"alpha": 100,
@@ -396,7 +396,7 @@
 		"contourIcon": {
 			"enabled": true,
 			"x": 6,
-			"y": -65,
+			"y": -85,
 			"alpha": 100,
 			"color": null,
 			"amount": 0
