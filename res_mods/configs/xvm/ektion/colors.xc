@@ -6,12 +6,13 @@
 	// Color values for substitutions.
 	// Значения цветов для подстановок.
 	"def": {
-		"al":   "0x00FF00",            // ally       / союзник
-		"sq":   "0xFF8800",            // squadman   / взводный
+		"al":   "0x66CCFF",            // ally       / союзник (светло-синий)
+		"sq":   "0x00FF00",            // squadman   / взводный (зелёный)
 		"tk":   "0x00FFFF",            // teamKiller / тимкиллер
 		"en":   "0xFF0000",            // enemy      / противник
 		"pl":   "0xFFFF00",            // player     / игрок
-		"self": "0xDD00DD",            // self       / сам себе
+		"self": "0xDD00DD",            // self       / сам себе (розовый: падения, утопления)
+		"ff":   "0xFF8800",            // squad damage / урон взвода
 		// Dynamic color by various statistical parameters.
 		// Динамический цвет по различным статистическим показателям.
 		"colorRating": {
@@ -43,11 +44,11 @@
 			// Объект:    ally - союзник, squadman - взводный, teamKiller - тимкиллер, enemy - противник, player - игрок.
 			// Состояние: alive - живой, dead - мертвый, blowedup - взорвана боеукладка.
 			"ally_alive":          ${"def.al"},
-			"ally_dead":           "0x004400",
-			"ally_blowedup":       "0x004400",
+			"ally_dead":           "0x004488",
+			"ally_blowedup":       "0x004488",
 			"squadman_alive":      ${"def.sq"},
-			"squadman_dead":       "0x884400",
-			"squadman_blowedup":   "0x884400",
+			"squadman_dead":       "0x004400",
+			"squadman_blowedup":   "0x004400",
 			"teamKiller_alive":    ${"def.tk"},
 			"teamKiller_dead":     "0x008888",
 			"teamKiller_blowedup": "0x008888",
@@ -119,78 +120,94 @@
 			// Источник:   ally - союзник, squadman - взводный, enemy - противник, unknown - неизвестный (не виден игроку), player - игрок.
 			// Получатель: ally, squadman, enemy, allytk - союзник тимкиллер, enemytk - противник тимкиллер, self - урон наносимый самому себе.
 			// Тип:        hit - попадание, kill - убийство, blowup - боеукладка.
-			"ally_ally_hit":              ${"def.tk"},
-			"ally_ally_kill":             ${"def.tk"},
-			"ally_ally_blowup":           ${"def.tk"},
-			"ally_squadman_hit":          ${"def.tk"},
-			"ally_squadman_kill":         ${"def.tk"},
-			"ally_squadman_blowup":       ${"def.tk"},
-			"ally_enemy_hit":             ${"def.en"},
-			"ally_enemy_kill":            ${"def.en"},
-			"ally_enemy_blowup":          ${"def.en"},
-			"ally_allytk_hit":            ${"def.tk"},
-			"ally_allytk_kill":           ${"def.tk"},
-			"ally_allytk_blowup":         ${"def.tk"},
-			"ally_enemytk_hit":           ${"def.en"},
-			"ally_enemytk_kill":          ${"def.en"},
-			"ally_enemytk_blowup":        ${"def.en"},
+			//
+			// Цвет по тому, кто нанёс урон: игрок — жёлтый, взводный — оранжевый,
+			// союзник — белый, противник — красный, неизвестный — серый.
+			// Падения/утопления (self) — розовые.
+			// Damage color is based on the attacker: player yellow, squad orange,
+			// ally white, enemy red, unknown gray. Crashes/drowning (self) are pink.
+
+			// ally source / источник — союзник
+			"ally_ally_hit":              "0xFFFFFF",
+			"ally_ally_kill":             "0xFFFFFF",
+			"ally_ally_blowup":           "0xFFFFFF",
+			"ally_squadman_hit":          "0xFFFFFF",
+			"ally_squadman_kill":         "0xFFFFFF",
+			"ally_squadman_blowup":       "0xFFFFFF",
+			"ally_enemy_hit":             "0xFFFFFF",
+			"ally_enemy_kill":            "0xFFFFFF",
+			"ally_enemy_blowup":          "0xFFFFFF",
+			"ally_allytk_hit":            "0xFFFFFF",
+			"ally_allytk_kill":           "0xFFFFFF",
+			"ally_allytk_blowup":         "0xFFFFFF",
+			"ally_enemytk_hit":           "0xFFFFFF",
+			"ally_enemytk_kill":          "0xFFFFFF",
+			"ally_enemytk_blowup":        "0xFFFFFF",
 			"ally_self_hit":              ${"def.self"},
 			"ally_self_kill":             ${"def.self"},
 			"ally_self_blowup":           ${"def.self"},
-			"squadman_ally_hit":          ${"def.sq"},
-			"squadman_ally_kill":         ${"def.sq"},
-			"squadman_ally_blowup":       ${"def.sq"},
-			"squadman_squadman_hit":      ${"def.sq"},
-			"squadman_squadman_kill":     ${"def.sq"},
-			"squadman_squadman_blowup":   ${"def.sq"},
-			"squadman_enemy_hit":         ${"def.sq"},
-			"squadman_enemy_kill":        ${"def.sq"},
-			"squadman_enemy_blowup":      ${"def.sq"},
-			"squadman_allytk_hit":        ${"def.sq"},
-			"squadman_allytk_kill":       ${"def.sq"},
-			"squadman_allytk_blowup":     ${"def.sq"},
-			"squadman_enemytk_hit":       ${"def.sq"},
-			"squadman_enemytk_kill":      ${"def.sq"},
-			"squadman_enemytk_blowup":    ${"def.sq"},
+
+			// squadman source / источник — взводный
+			"squadman_ally_hit":          ${"def.ff"},
+			"squadman_ally_kill":         ${"def.ff"},
+			"squadman_ally_blowup":       ${"def.ff"},
+			"squadman_squadman_hit":      ${"def.ff"},
+			"squadman_squadman_kill":     ${"def.ff"},
+			"squadman_squadman_blowup":   ${"def.ff"},
+			"squadman_enemy_hit":         ${"def.ff"},
+			"squadman_enemy_kill":        ${"def.ff"},
+			"squadman_enemy_blowup":      ${"def.ff"},
+			"squadman_allytk_hit":        ${"def.ff"},
+			"squadman_allytk_kill":       ${"def.ff"},
+			"squadman_allytk_blowup":     ${"def.ff"},
+			"squadman_enemytk_hit":       ${"def.ff"},
+			"squadman_enemytk_kill":      ${"def.ff"},
+			"squadman_enemytk_blowup":    ${"def.ff"},
 			"squadman_self_hit":          ${"def.self"},
 			"squadman_self_kill":         ${"def.self"},
 			"squadman_self_blowup":       ${"def.self"},
-			"enemy_ally_hit":             ${"def.al"},
-			"enemy_ally_kill":            ${"def.al"},
-			"enemy_ally_blowup":          ${"def.al"},
-			"enemy_squadman_hit":         ${"def.sq"},
-			"enemy_squadman_kill":        ${"def.sq"},
-			"enemy_squadman_blowup":      ${"def.sq"},
+
+			// enemy source / источник — противник
+			"enemy_ally_hit":             ${"def.en"},
+			"enemy_ally_kill":            ${"def.en"},
+			"enemy_ally_blowup":          ${"def.en"},
+			"enemy_squadman_hit":         ${"def.en"},
+			"enemy_squadman_kill":        ${"def.en"},
+			"enemy_squadman_blowup":      ${"def.en"},
 			"enemy_enemy_hit":            ${"def.en"},
 			"enemy_enemy_kill":           ${"def.en"},
 			"enemy_enemy_blowup":         ${"def.en"},
-			"enemy_allytk_hit":           ${"def.al"},
-			"enemy_allytk_kill":          ${"def.al"},
-			"enemy_allytk_blowup":        ${"def.al"},
+			"enemy_allytk_hit":           ${"def.en"},
+			"enemy_allytk_kill":          ${"def.en"},
+			"enemy_allytk_blowup":        ${"def.en"},
 			"enemy_enemytk_hit":          ${"def.en"},
 			"enemy_enemytk_kill":         ${"def.en"},
 			"enemy_enemytk_blowup":       ${"def.en"},
 			"enemy_self_hit":             ${"def.self"},
 			"enemy_self_kill":            ${"def.self"},
 			"enemy_self_blowup":          ${"def.self"},
-			"unknown_ally_hit":           ${"def.al"},
-			"unknown_ally_kill":          ${"def.al"},
-			"unknown_ally_blowup":        ${"def.al"},
-			"unknown_squadman_hit":       ${"def.sq"},
-			"unknown_squadman_kill":      ${"def.sq"},
-			"unknown_squadman_blowup":    ${"def.sq"},
-			"unknown_enemy_hit":          ${"def.en"},
-			"unknown_enemy_kill":         ${"def.en"},
-			"unknown_enemy_blowup":       ${"def.en"},
-			"unknown_allytk_hit":         ${"def.al"},
-			"unknown_allytk_kill":        ${"def.al"},
-			"unknown_allytk_blowup":      ${"def.al"},
-			"unknown_enemytk_hit":        ${"def.en"},
-			"unknown_enemytk_kill":       ${"def.en"},
-			"unknown_enemytk_blowup":     ${"def.en"},
+
+			// unknown source / источник — неизвестный
+			"unknown_ally_hit":           "0xCCCCCC",
+			"unknown_ally_kill":          "0xCCCCCC",
+			"unknown_ally_blowup":        "0xCCCCCC",
+			"unknown_squadman_hit":       "0xCCCCCC",
+			"unknown_squadman_kill":      "0xCCCCCC",
+			"unknown_squadman_blowup":    "0xCCCCCC",
+			"unknown_enemy_hit":          "0xCCCCCC",
+			"unknown_enemy_kill":         "0xCCCCCC",
+			"unknown_enemy_blowup":       "0xCCCCCC",
+			"unknown_allytk_hit":         "0xCCCCCC",
+			"unknown_allytk_kill":        "0xCCCCCC",
+			"unknown_allytk_blowup":      "0xCCCCCC",
+			"unknown_enemytk_hit":        "0xCCCCCC",
+			"unknown_enemytk_kill":       "0xCCCCCC",
+			"unknown_enemytk_blowup":     "0xCCCCCC",
 			"unknown_self_hit":           ${"def.self"},
 			"unknown_self_kill":          ${"def.self"},
 			"unknown_self_blowup":        ${"def.self"},
+
+			// player source / источник — игрок
 			"player_ally_hit":            ${"def.pl"},
 			"player_ally_kill":           ${"def.pl"},
 			"player_ally_blowup":         ${"def.pl"},
