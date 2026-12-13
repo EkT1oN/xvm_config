@@ -51,10 +51,10 @@
 			"maxRange": 50,
 			// Text for normal damage (see description of macros in the macros.txt).
 			// Текст при обычном уроне (см. описание макросов в macros_ru.txt).
-			"damageMessage": "{{dmg}}",
+			"damageMessage": "{{alive?{{dmg}}|}}",
 			// Text for ammo rack explosion (see description of macros in the macros.txt).
 			// Текст при взрыве боеукладки (см. описание макросов в macros_ru.txt).
-			"blowupMessage": "{{l10n:blownUp}}\n{{dmg}}"
+			"blowupMessage": "{{l10n:blownUp}}"
 		},
 		// Text field with the name of the tank.
 		// Текстовое поле с названием танка.
@@ -299,13 +299,16 @@
 		// Floating damage values for ally, player, squadman.
 		// Всплывающий урон для союзника, игрока, взводного.
 		"damageText": {
-			"$ref": { "path":"def.damageText" }
+			"$ref": { "path":"def.damageText" },
+			"y": -98
 		},
 		"damageTextPlayer": {
-			"$ref": { "path":"def.damageText" }
+			"$ref": { "path":"def.damageText" },
+			"y": -70
 		},
 		"damageTextSquadman": {
-			"$ref": { "path":"def.damageText" }
+			"$ref": { "path":"def.damageText" },
+			"y": -84
 		},
 		// Distance to allied vehicles.
 		// Дистанция до техники союзников.
@@ -450,13 +453,16 @@
 		// Floating damage values for ally, player, squadman.
 		// Всплывающий урон для союзника, игрока, взводного.
 		"damageText": {
-			"$ref": { "path":"def.damageText" }
+			"$ref": { "path":"def.damageText" },
+			"y": -98
 		},
 		"damageTextPlayer": {
-			"$ref": { "path":"def.damageText" }
+			"$ref": { "path":"def.damageText" },
+			"y": -70
 		},
 		"damageTextSquadman": {
-			"$ref": { "path":"def.damageText" }
+			"$ref": { "path":"def.damageText" },
+			"y": -84
 		},
 		// Distance to enemy vehicles.
 		// Дистанция до техники противников.
